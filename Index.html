@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Escuela de Comercio - Validación</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #17213a;
+      background: #f4f7ff;
+    }
+
+    .pagina {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 40px 18px 75px;
+
+      background:
+        radial-gradient(
+          circle at 12% 15%,
+          #d9e6ff 0,
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 88% 85%,
+          #eadfff 0,
+          transparent 28%
+        ),
+        linear-gradient(
+          145deg,
+          #f9fbff,
+          #f2f0ff
+        );
+    }
+
+    .circulo {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.75;
+    }
+
+    .circulo-uno {
+      width: 260px;
+      height: 260px;
+      left: -110px;
+      top: 12%;
+      background: linear-gradient(
+        145deg,
+        #b8d0ff,
+        #ded2ff
+      );
+    }
+
+    .circulo-dos {
+      width: 190px;
+      height: 190px;
+      right: -65px;
+      bottom: 10%;
+      background: linear-gradient(
+        145deg,
+        #d6c8ff,
+        #b8ddff
+      );
+    }
+
+    .tarjeta {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 480px);
+      padding: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.86);
+
+      box-shadow:
+        0 28px 80px rgba(41, 62, 120, 0.16),
+        inset 0 1px 0 white;
+
+      backdrop-filter: blur(18px);
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #e8ecf5;
+    }
+
+    .logo {
+      width: 70px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 17px;
+      color: white;
+      font-size: 25px;
+      font-weight: 900;
+      background: #0a3384;
+      box-shadow: 0 10px 24px rgba(10, 51, 132, 0.25);
+      transform: rotate(-4deg);
+    }
+
+    .logo span {
+      transform: rotate(4deg);
+    }
+
+    .sobre-titulo {
+      margin: 0 0 3px;
+      color: #77829b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.15;
+    }
+
+    .estado {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 24px 0 28px;
+      color: #36845f;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .punto {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #31bd78;
+      box-shadow: 0 0 0 5px #dff8eb;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 27px;
+    }
+
+    .ayuda {
+      margin: 0 0 25px;
+      color: #6d7891;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .campo {
+      position: relative;
+    }
+
+    .icono-campo {
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 21px;
+      color: #6d7891;
+    }
+
+    input {
+      width: 100%;
+      height: 58px;
+      padding: 0 15px 0 49px;
+      border: 1.5px solid #d8ddec;
+      border-radius: 15px;
+      outline: none;
+      background: #fbfcff;
+      color: #17213a;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #0a3384;
+      background: white;
+      box-shadow: 0 0 0 4px #e5ebff;
+    }
+
+    input::placeholder {
+      color: #a4acbe;
+      font-weight: normal;
+      letter-spacing: 0;
+    }
+
+    .boton-validar {
+      width: 100%;
+      height: 58px;
+      margin-top: 16px;
+      border: none;
+      border-radius: 15px;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #0a3384;
+      box-shadow: 0 14px 28px rgba(10, 51, 132, 0.26);
+      transition: 0.2s;
+    }
+
+    .boton-validar:hover {
+      transform: translateY(-2px);
+      background: #082968;
+      box-shadow: 0 18px 32px rgba(10, 51, 132, 0.33);
+    }
+
+    .seguridad {
+      margin: 24px 0 0;
+      text-align: center;
+      color: #929bae;
+      font-size: 12px;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 24px;
+      color: #8993aa;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* Fondo oscuro del popup */
+
+    .fondo-modal {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(18, 25, 48, 0.48);
+      backdrop-filter: blur(9px);
+    }
+
+    .fondo-modal.visible {
+      display: grid;
+      animation: aparecer 0.2s ease;
+    }
+
+    /* Ventana del popup */
+
+    .modal {
+      width: min(100%, 410px);
+      padding: 36px 32px 30px;
+      text-align: center;
+      border-radius: 26px;
+      background: white;
+      box-shadow: 0 30px 90px rgba(10, 18, 48, 0.28);
+      animation: subir 0.35s ease;
+    }
+
+    /* Check verde para código correcto */
+
+    .icono-resultado {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 42px;
+      font-weight: bold;
+      background: linear-gradient(
+        145deg,
+        #27c77c,
+        #15965e
+      );
+      box-shadow: 0 12px 28px rgba(40, 190, 120, 0.28);
+    }
+
+    /* X roja para código incorrecto */
+
+    .modal.error .icono-resultado {
+      background: linear-gradient(
+        145deg,
+        #ff6a7b,
+        #db3656
+      );
+      box-shadow: 0 12px 28px rgba(220, 54, 86, 0.25);
+    }
+
+    .texto-resultado {
+      margin: 0 0 8px;
+      color: #8590a5;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .modal h3 {
+      margin: 0 0 10px;
+      font-size: 27px;
+    }
+
+    .mensaje-resultado {
+      max-width: 320px;
+      margin: 0 auto 25px;
+      color: #68738a;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .boton-cerrar {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 13px;
+      color: white;
+      background: #15965e;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .boton-cerrar:hover {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+
+    /* Botón rojo para el modal de error */
+
+    .modal.error .boton-cerrar {
+      background: #db3656;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+      }
+    }
+
+    @keyframes subir {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.94);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .pagina {
+        padding: 22px 14px 70px;
+      }
+
+      .tarjeta {
+        padding: 27px 22px;
+        border-radius: 23px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .logo {
+        width: 62px;
+        height: 52px;
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="pagina">
+
+    <div class="circulo circulo-uno"></div>
+    <div class="circulo circulo-dos"></div>
+
+    <section class="tarjeta">
+
+      <div class="marca">
+
+        <div class="logo">
+          <span>ESC</span>
+        </div>
+
+        <div>
+          <p class="sobre-titulo">
+            Portal de acceso
+          </p>
+
+          <h1>
+            Escuela de Comercio y Servicios
+          </h1>
+        </div>
+
+      </div>
+
+      <div class="estado">
+        <span class="punto"></span>
+        Sistema de validación disponible
+      </div>
+
+      <h2>
+        Ingresa el código del certificado de alumno regular
+      </h2>
+
+      <p class="ayuda">
+        Escribe el código asignado para verificar tu acceso.
+      </p>
+
+      <form id="formulario">
+
+        <label for="codigo">
+          Código de acceso
+        </label>
+
+        <div class="campo">
+
+          <span class="icono-campo">
+            ⌁
+          </span>
+
+          <input
+            id="codigo"
+            type="text"
+            inputmode="numeric"
+            placeholder="Ingresa tu código"
+            autocomplete="off"
+            required
+          >
+
+        </div>
+
+        <button
+          class="boton-validar"
+          type="submit"
+        >
+          Validar código &nbsp;→
+        </button>
+
+      </form>
+
+      <p class="seguridad">
+        ◆ &nbsp; Conexión segura y protegida
+      </p>
+
+    </section>
+
+    <footer>
+      © 2026 Escuela de Comercio y Servicios
+    </footer>
+
+  </main>
+
+  <!-- Popup -->
+
+  <div
+    class="fondo-modal"
+    id="fondoModal"
+  >
+
+    <section
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloResultado"
+    >
+
+      <div
+        class="icono-resultado"
+        id="iconoResultado"
+      >
+        ✓
+      </div>
+
+      <p class="texto-resultado">
+        Resultado de validación
+      </p>
+
+      <h3 id="tituloResultado">
+        Alumno Regular Activo
+      </h3>
+
+      <p
+        class="mensaje-resultado"
+        id="mensajeResultado"
+      ></p>
+
+      <button
+        class="boton-cerrar"
+        id="botonResultado"
+        type="button"
+      >
+        Ir a Escuela de Comercio y Servicios
+      </button>
+
+    </section>
+
+  </div>
+
+  <script>
+    /*
+      Estos son los únicos dos códigos válidos.
+      Puedes cambiarlos desde esta lista.
+    */
+
+    const CODIGOS_VALIDOS = [
+      "209356478465",
+      "664556278939"
+    ];
+
+    /*
+      Página a la que se dirige el usuario
+      cuando el código es correcto.
+    */
+
+    const ENLACE_ESCUELA =
+      "https://admision.escueladecomercio.cl/";
+
+    /*
+      Elementos del HTML.
+    */
+
+    const formulario =
+      document.getElementById("formulario");
+
+    const campoCodigo =
+      document.getElementById("codigo");
+
+    const fondoModal =
+      document.getElementById("fondoModal");
+
+    const modal =
+      document.getElementById("modal");
+
+    const iconoResultado =
+      document.getElementById("iconoResultado");
+
+    const tituloResultado =
+      document.getElementById("tituloResultado");
+
+    const mensajeResultado =
+      document.getElementById("mensajeResultado");
+
+    const botonResultado =
+      document.getElementById("botonResultado");
+
+    /*
+      Esta variable permite saber si el último
+      código ingresado fue válido.
+    */
+
+    let ultimoCodigoEsValido = false;
+
+    /*
+      Validación del formulario.
+    */
+
+    formulario.addEventListener(
+      "submit",
+      function(evento) {
+
+        evento.preventDefault();
+
+        const codigoIngresado =
+          campoCodigo.value.trim();
+
+        const esValido =
+          CODIGOS_VALIDOS.includes(codigoIngresado);
+
+        ultimoCodigoEsValido = esValido;
+
+        if (esValido) {
+
+          /*
+            Resultado correcto.
+          */
+
+          modal.classList.remove("error");
+
+          iconoResultado.textContent = "✓";
+
+          tituloResultado.textContent =
+            "Alumno Regular Activo";
+
+          mensajeResultado.textContent =
+            "Alumno regular pertenece a la Escuela de Comercio y Servicios.";
+
+          botonResultado.textContent =
+            "Ir a Escuela de Comercio y Servicios";
+
+        } else {
+
+          /*
+            Resultado incorrecto.
+          */
+
+          modal.classList.add("error");
+
+          iconoResultado.textContent = "×";
+
+          tituloResultado.textContent =
+            "Código no válido";
+
+          mensajeResultado.textContent =
+            "El código ingresado no corresponde a un alumno válido. Revísalo e inténtalo nuevamente.";
+
+          botonResultado.textContent =
+            "Intentar nuevamente";
+        }
+
+        fondoModal.classList.add("visible");
+
+        botonResultado.focus();
+      }
+    );
+
+    /*
+      Acción del botón del popup.
+    */
+
+    botonResultado.addEventListener(
+      "click",
+      function() {
+
+        if (ultimoCodigoEsValido) {
+
+          /*
+            Si el código es correcto,
+            abre la página de admisión.
+          */
+
+          window.location.href =
+            ENLACE_ESCUELA;
+
+        } else {
+
+          /*
+            Si el código es incorrecto,
+            cierra el popup.
+          */
+
+          cerrarVentana();
+        }
+      }
+    );
+
+    /*
+      Función para cerrar el popup.
+    */
+
+    function cerrarVentana() {
+
+      fondoModal.classList.remove("visible");
+
+      campoCodigo.focus();
+    }
+
+    /*
+      Cerrar al hacer clic fuera del popup.
+    */
+
+    fondoModal.addEventListener(
+      "click",
+      function(evento) {
+
+        if (evento.target === fondoModal) {
+          cerrarVentana();
+        }
+      }
+    );
+
+    /*
+      Cerrar usando la tecla Escape.
+    */
+
+    document.addEventListener(
+      "keydown",
+      function(evento) {
+
+        if (
+          evento.key === "Escape" &&
+          fondoModal.classList.contains("visible")
+        ) {
+          cerrarVentana();
+        }
+      }
+    );
+  </script>
+
+</body>
+</html>
